@@ -83,6 +83,7 @@ function open_Home() {
 }
 
 function open_Generator() {
+    // $('.tooltipped').tooltip();
     $("#mainbody").load("pages/generator.html", function() {
         // console.log("sldf");
         // const canvas = document.getElementsByClassName("myCanvas");
@@ -102,6 +103,8 @@ function open_Rewards() {
         $('.carousel').carousel();
   });
 }
+
+// 4 4 4 4 4 4 // 2 4 8 12 16 20 24
 
 function open_Mini() {
     $("#mainbody").load("pages/minievent.html");

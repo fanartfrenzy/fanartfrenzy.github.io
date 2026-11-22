@@ -63,7 +63,25 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   ctx.fillText(line, x, y);
 }
 
+function squareCountCorrect() {
+  var total = 0; 
+  for (var i = 1; i < 7; i++) {
+    total += Number(document.getElementById("bcat"+i).value);
+  }
+  // console.log(total); 
+  if (total == 24) {
+    return true; 
+  }
+  return false; 
+}
+
 function fillBingo() {
+  // Check if sliders are correct
+  if (squareCountCorrect() == false) {
+    window.alert("You must have a total of 24 squares!");
+    return; 
+  } 
+
   const canvas = document.getElementsByClassName("myCanvas").namedItem('myCanvas');
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -102,6 +120,32 @@ function fillBingo() {
   
 }
 
+async function loadCsvColumns() {
+  const response = await fetch("scripts/prompts.csv");
+  if (!response.ok) throw new Error(`Could not load CSV: ${response.status}`);
+
+  const lines = (await response.text()).trim().split(/\r?\n/);
+  const headers = lines[0].split(",");
+  const columns = Object.fromEntries(headers.map(header => [header, []]));
+
+  for (const line of lines.slice(1)) {
+    const values = line.split(",");
+    headers.forEach((header, i) => columns[header].push(values[i] ?? ""));
+  }
+
+  return columns;
+}
+
+$(document).ready(function() { 
+  loadCsvColumns().then(columns => {
+      console.log(columns);
+    }).catch(console.error);
+
+    squareCountCorrect();
+ });
+
+
+
 // Configuration
 const IMAGE_SIZE = 500;
 const MARGIN = 50;
@@ -118,8 +162,6 @@ const grid_start_y = MARGIN;
 
 const img = new Image();
 
-$(document).ready(function () {
-  
-});
+
 
 
