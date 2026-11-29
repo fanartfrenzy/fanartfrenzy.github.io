@@ -1,19 +1,19 @@
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     $("#mainbody").load("pages/home.html");
-    $("#navlist").load("pages/elements/nav.html", function() {
-            $(".dropdown-trigger").dropdown();
-  });
+    $("#navlist").load("pages/elements/nav.html", function () {
+        $(".dropdown-trigger").dropdown();
+    });
     $("#footertext").load("pages/elements/footertext.html");
 });
 
 
-$(document).ready(function() {
+$(document).ready(function () {
     // Handles # in urls
     function loadPage() {
         var hash = window.location.hash
         if (hash == '#commenting') {
-            open_Commenting(); 
+            open_Commenting();
         } else if (hash == '#rules') {
             open_Rules();
         } else if (hash == '#rewards') {
@@ -25,22 +25,22 @@ $(document).ready(function() {
         } else if (hash == '#tumblrsection') {
             open_Posting();
             $('html, body').animate({
-            scrollTop: $("#tumblrsection").offset().top
+                scrollTop: $("#tumblrsection").offset().top
             }, 2000);
         } else if (hash == '#redditsection') {
             open_Posting();
             $('html, body').animate({
-            scrollTop: $("#redditsection").offset().top
+                scrollTop: $("#redditsection").offset().top
             }, 2000);
         } else if (hash == '#blueskysection') {
             open_Posting();
             $('html, body').animate({
-            scrollTop: $("#blueskysection").offset().top
+                scrollTop: $("#blueskysection").offset().top
             }, 2000);
         } else if (hash == '#ao3section') {
             open_Posting();
             $('html, body').animate({
-            scrollTop: $("#ao3section").offset().top
+                scrollTop: $("#ao3section").offset().top
             }, 2000);
         } else if (hash == '#about') {
             open_About();
@@ -70,12 +70,12 @@ $(document).ready(function() {
 
 
 function open_Tutorials() {
-  $("#mainbody").load("pages/tutorials.html", function() {
-    var elems = document.querySelectorAll('#mainbody .collapsible'); // Scoped selector
-    var instances = M.Collapsible.init(elems, {
-        accordion: false 
+    $("#mainbody").load("pages/tutorials.html", function () {
+        var elems = document.querySelectorAll('#mainbody .collapsible'); // Scoped selector
+        var instances = M.Collapsible.init(elems, {
+            accordion: false
+        });
     });
-  });
 }
 
 function open_Home() {
@@ -84,13 +84,29 @@ function open_Home() {
 
 function open_Generator() {
     // $('.tooltipped').tooltip();
-    $("#mainbody").load("pages/generator.html", function() {
-        // console.log("sldf");
-        // const canvas = document.getElementsByClassName("myCanvas");
-        // console.log(canvas);
-        // // console.log(canvas.item());
-        // console.log(canvas.namedItem('myCanvas'));
-        // console.log(canvas.length);
+    $("#mainbody").load("pages/generator.html", function () {
+        let dictionary = {
+            "prompt1": {
+                "key": "aaa",
+                "label": "This is an inline input field"
+            }
+        };
+        for (let i = 0; i < 3; i++) {
+            console.log('ssdfasfd');
+            let html_row = `<div class="row">
+                <div class="col s12">
+                    ${dictionary["prompt1"]["label"]}
+                    <div class="input-field inline">
+                    <input type="range" class="bingoSlider" id="${dictionary["prompt1"]["key"]}" min="0" max="24" value="4" />
+                    <!-- <input id="email" type="email" class="validate"> -->
+                    <label for="email" data-error="wrong" data-success="right">label</label>
+                    </div>
+                </div>
+                </div>
+            `;
+            const target = document.getElementById("bingogenerator");
+            target.insertAdjacentHTML("beforeend", html_row);
+        }
     });
 }
 
@@ -99,40 +115,39 @@ function open_Quiz() {
 }
 
 function open_Rewards() {
-    $("#mainbody").load("pages/rewards.html", function() {
+    $("#mainbody").load("pages/rewards.html", function () {
         $('.carousel').carousel();
-  });
+    });
 }
 
-// 4 4 4 4 4 4 // 2 4 8 12 16 20 24
 
 function open_Mini() {
     $("#mainbody").load("pages/minievent.html");
 }
 
 function open_FAQ() {
-  $("#mainbody").load("pages/faq.html", function() {
-    var elems = document.querySelectorAll('#mainbody .collapsible'); // Scoped selector
+    $("#mainbody").load("pages/faq.html", function () {
+        var elems = document.querySelectorAll('#mainbody .collapsible'); // Scoped selector
 
-    var instances = M.Collapsible.init(elems, {
-        accordion: false 
-    });
+        var instances = M.Collapsible.init(elems, {
+            accordion: false
+        });
 
         // 1. Select all elements with the class 'icon'
-    const icons = document.querySelectorAll('.faqicon');
+        const icons = document.querySelectorAll('.faqicon');
 
-    // 2. Loop through each icon
-    icons.forEach(icon => {
-    // 3. Generate a random Hue (0 - 360 degrees)
-    const randomHue = Math.floor(Math.random() * 360);
-    
-    // 4. Set the color using HSL
-    // 70% Saturation, 50% Lightness creates vibrant, readable colors
-    icon.style.color = `hsl(${randomHue}, 70%, 50%)`;
-    console.log(icon.style.color);
+        // 2. Loop through each icon
+        icons.forEach(icon => {
+            // 3. Generate a random Hue (0 - 360 degrees)
+            const randomHue = Math.floor(Math.random() * 360);
+
+            // 4. Set the color using HSL
+            // 70% Saturation, 50% Lightness creates vibrant, readable colors
+            icon.style.color = `hsl(${randomHue}, 70%, 50%)`;
+            console.log(icon.style.color);
+        });
+
     });
-    
-  });
 }
 
 
