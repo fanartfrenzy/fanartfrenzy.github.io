@@ -8,145 +8,225 @@ const GRID_LINE_WIDTH = 5;
 // Calculate grid dimensions
 const available_space = IMAGE_SIZE - MARGIN * 2; // 400px
 const cell_size_px =
-  (available_space - GRID_LINE_WIDTH * (GRID_COLS + 1)) / GRID_COLS;
+    (available_space - GRID_LINE_WIDTH * (GRID_COLS + 1)) / GRID_COLS;
 const grid_start_x = MARGIN;
 const grid_start_y = MARGIN;
 const img = new Image();
+const generated_prompts = new Set(); 
 
-const prompts = [
-  "Create art (or write a comment) for your favorite fic",
-  "Create art (or write a comment) for a fic you've reread",
-  "Create art (or write a comment) for a fic that's five or more years old",
-  "Create art (or write a comment) for a fic posted within the past year",
-  "Create art (or write a comment) for a WIP",
-  "Create art (or write a comment) for a fic in your first fandom",
-  "Create art (or write a comment) for a fic with fewer than 25 kudos",
-  "Create art (or write a comment) for a fic with fewer than 10 bookmarks",
-  "Create art (or write a comment) for a fic with no comments",
-  "Create art (or write a comment) for a fic in a fandom with fewer than 10000 works",
-  "Create art (or write a comment) for a fic posted on (or near) your birthday",
-  "Create art (or write a comment) for a fic you've left kudos on",
-  "Create art (or write a comment) for an AU fic",
-  "Create art (or write a comment) for a fic you've been recommended",
-  "Create art (or write a comment) for a fic with fewer than 1000 hits",
-  "Create art for (or write a comment that references) the last scene of a fic",
-  "Create art for (or write a comment that references) the last scene of a fic",
-  "Create art for (or write a comment that references) a secondary pairing in a fic",
-  "Create art (or write a comment) for a fic that features your second favorite pairing in a fandom",
-  "Create art (or write a comment) for a fic about a rarepair",
-  "Create a meme/set of memes for any fic",
-  "Create a playlist for any fic",
-  "Create a moodboard for any fic",
-  "Create a digital collage for any fic",
-  "Create a book cover in any medium for any fic",
-  "Create a poster in any medium for any fic",
-  "Create a scrapbook page for any fic",
-  "Design a bookmark for any fic",
-  "Create something with baking soda clay (or any other kind of clay) for any fic",
-  "Create art for any fic using primarily one color",
-  "Describe/Make a tea blend for any fic",
-  "Make a gifset for any fic",
-  "Create digital art (any form) for any fic",
-  "Create physical art (any medium) for any fic",
-  "Create something in a medium you’ve never tried for any fic",
-  "Make a mini zine inspired by any fic",
-  "Create something edible inspired by any fic",
-  "Create something for any fic using only two colors",
-  "Record a podfic of any fic",
-];
+var prompts;  // cant be const
+const prompt_categories = {
+            "prompt1": {
+                "amount":  0, 
+                "label": "Art Content"
+            }, 
+            "prompt2": {
+                "amount":  0, 
+                "label": "Art Type"
+            }, 
+            "prompt3": {
+                "amount":  0, 
+                "label": "Fic Stats"
+            }, 
+            "prompt4": {
+                "amount":  0, 
+                "label": "Personal Experience"
+            }, 
+            "prompt5": {
+                "amount":  0, 
+                "label": "Fic Category"
+            }, 
+            "prompt6": {
+                "amount":  0, 
+                "label": "Fic Tags"
+            }   
+        };
 
-function generatePrompt() {
-  let p = prompts[Math.floor(Math.random() * prompts.length)];
-  return p;
+function generatePrompts(keys) {
+    var category_index_key = 0; 
+    for (let bingo_square = 0; bingo_square < 24; bingo_square++) {
+        let prompt_key = keys[category_index_key]; 
+        while (prompt_categories[prompt_key]["amount"] == 0) {
+            category_index_key++; 
+            prompt_key = keys[category_index_key]; 
+        }
+
+        let category = (prompt_categories[prompt_key]["label"]); 
+        prompt_categories[prompt_key]["amount"]--;
+        
+        let p; 
+        while (!p || generated_prompts.has(p)) {
+            let category_options = prompts[category]; 
+            let random_index = Math.floor(Math.random() * category_options.length); 
+            p = category_options[random_index];
+        }
+        generated_prompts.add(p); 
+    }
+    console.log(generated_prompts); 
+
+}
+
+function getPrompt() {
+    
+    let random_prompt_index = Math.floor(Math.random() * (generated_prompts.size -1)); 
+    console.log(random_prompt_index); 
+    
+    let new_prompt = Array.from(generated_prompts)[random_prompt_index]; 
+    generated_prompts.delete(new_prompt); 
+    return new_prompt; 
+    // let prompt_key = keys[category_index_key]; 
+    // while (prompt_categories[prompt_key]["amount"] == 0) {
+    //     category_index_key++; 
+    //     prompt_key = keys[category_index_key]; 
+    // }
+
+    // let category = (prompt_categories[prompt_key]["label"]); 
+    // prompt_categories[prompt_key]["amount"]--;
+    // console.log(category); 
+    
+    // let p; 
+    // while (!p) {
+    //     let category_options = prompts[category]; 
+    //     let random_index = Math.floor(Math.random() * category_options.length); 
+    //     p = category_options[random_index];
+    // }
+    // return p;
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = text.split(" ");
-  let line = "";
-  for (let i = 0; i < words.length; i++) {
-    const testLine = line + words[i] + " ";
-    const metrics = ctx.measureText(testLine);
-    const testWidth = metrics.width;
-    if (testWidth > maxWidth && i > 0) {
-      ctx.fillText(line, x, y);
-      line = words[i] + " ";
-      y += lineHeight;
-    } else {
-      line = testLine;
+    const words = text.split(" ");
+    let line = "";
+    for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        const metrics = ctx.measureText(testLine);
+        const testWidth = metrics.width;
+        if (testWidth > maxWidth && i > 0) {
+            ctx.fillText(line, x, y);
+            line = words[i] + " ";
+            y += lineHeight;
+        } else {
+            line = testLine;
+        }
     }
-  }
-  ctx.fillText(line, x, y);
+    ctx.fillText(line, x, y);
 }
 
 function squareCountCorrect() {
-  var total = 0; 
-  for (var i = 1; i < 7; i++) {
-    total += Number(document.getElementById("bcat"+i).value);
-  }
-  // console.log(total); 
-  if (total == 24) {
-    return true;  
-  }
-  return false; 
+    var total = 0;
+    for (var i = 1; i < 7; i++) {
+        total += Number(document.getElementById("bcat" + i).value);
+    }
+    // console.log(total); 
+    if (total == 24) {
+        return true;
+    }
+    return false;
+}
+
+function getCategories() {
+    
+    let checkedIds = Array.from(
+        document.querySelectorAll("#bingogenerator input[type='checkbox']:checked")
+    ).map(checkbox => checkbox.id);
+
+    let categories = checkedIds
+        .map(id => prompt_categories[id]?.label)
+        .filter(label => label !== undefined);
+
+    return [checkedIds, categories]; 
+}
+
+function getDistribution(cs) {
+    // if amount of categories selected less than total amount of categories
+    let category_amount = cs.length; 
+    let mod = 24 % category_amount;
+    let a = Math.floor(24 / category_amount);
+    if (mod > 0) {
+        let modifier = mod;
+        let amod = 1; 
+        for (let p = 0; p < category_amount; p++) {
+            if (modifier > 0) {
+                modifier--; 
+                amod = 1; 
+            } else {
+                amod = 0; 
+            }
+            prompt_categories[cs[p]]["amount"] = a + amod;
+            console.log(prompt_categories[cs[p]]["amount"]);
+        }            
+    } else {
+        for (let j = 0; j < category_amount; j++) {
+            prompt_categories[cs[j]]["amount"] = a;
+        }
+    }
+    console.log("distributed"); 
 }
 
 async function loadCsvColumns() {
-  const response = await fetch("scripts/prompts.csv");
-  if (!response.ok) throw new Error(`Could not load CSV: ${response.status}`);
+    const response = await fetch("scripts/prompts2027.csv");
+    if (!response.ok) throw new Error(`Could not load CSV: ${response.status}`);
 
-  const lines = (await response.text()).trim().split(/\r?\n/);
-  const headers = lines[0].split(",");
-  const columns = Object.fromEntries(headers.map(header => [header, []]));
+    const lines = (await response.text()).trim().split(/\r?\n/);
+    const headers = lines[0].split(",");
+    const columns = Object.fromEntries(headers.map(header => [header, []]));
 
-  for (const line of lines.slice(1)) {
-    const values = line.split(",");
-    headers.forEach((header, i) => columns[header].push(values[i] ?? ""));
-  }
-
-  return columns;
+    for (const line of lines.slice(1)) {
+        const values = line.split(",");
+        headers.forEach((header, i) => columns[header].push(values[i] ?? ""));
+    }
+    prompts = columns;
 }
 
 function fillBingo() {
-  // Check if sliders are correct
-  if (squareCountCorrect() == false) {
-    window.alert("You must have a total of 24 squares!");
-    return; 
-  } 
+    // Check if sliders are correct
+    //   if (squareCountCorrect() == false) {
+    //     window.alert("You must have a total of 24 squares!");
+    //     return; 
+    //   } 
 
-  const canvas = document.getElementsByClassName("myCanvas").namedItem('myCanvas');
-  const ctx = canvas.getContext("2d");
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  img.src = "scripts/bimg/blank_bingo.png";
-  ctx.font = "9px Permanent Marker";
-  ctx.textAlign = "center";
-  img.onload = function () {
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    let [keys, categories] = getCategories(); 
+    getDistribution(keys);
+    // set up canvas
+    const canvas = document.getElementsByClassName("myCanvas").namedItem('myCanvas');
+    const ctx = canvas.getContext("2d");
 
-    // Fill text
-  for (let row = 0; row < GRID_ROWS; row++) {
-    for (let col = 0; col < GRID_COLS; col++) {
-      // Calculate top left
-      let cell_left =
-        grid_start_x +
-        col * (cell_size_px + GRID_LINE_WIDTH) +
-        GRID_LINE_WIDTH +
-        39;
-      let cell_top =
-        grid_start_y +
-        row * (cell_size_px + GRID_LINE_WIDTH) +
-        GRID_LINE_WIDTH +
-        10;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    img.src = "scripts/bimg/blank_bingo.png";
+    ctx.font = "9px Permanent Marker";
+    ctx.textAlign = "center";
+    img.onload = function () {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      // Determine content
-      if (row == 2 && col == 2) {
-        continue;
-      }
+        loadCsvColumns()
+            .then(prompts => {
+                generatePrompts(keys); 
+                // Fill text
+                for (let row = 0; row < GRID_ROWS; row++) {
+                    for (let col = 0; col < GRID_COLS; col++) {
+                        // Calculate top left
+                        let cell_left =
+                            grid_start_x +
+                            col * (cell_size_px + GRID_LINE_WIDTH) +
+                            GRID_LINE_WIDTH +
+                            39;
+                        let cell_top =
+                            grid_start_y +
+                            row * (cell_size_px + GRID_LINE_WIDTH) +
+                            GRID_LINE_WIDTH +
+                            10;
 
-      let text = generatePrompt();
-      wrapText(ctx, text, cell_left, cell_top, cell_size_px, 10);
-    }
-  }
-  };
+                        // Middle square empty
+                        if (row == 2 && col == 2) {
+                            continue;
+                        }
 
-  
+
+                        let text = getPrompt();
+                        wrapText(ctx, text, cell_left, cell_top, cell_size_px, 10);
+                    }
+                }
+            })
+            .catch(console.error);
+    };
+    category_index_key = 0; 
 }

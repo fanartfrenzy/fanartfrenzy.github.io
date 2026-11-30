@@ -85,23 +85,43 @@ function open_Home() {
 function open_Generator() {
     // $('.tooltipped').tooltip();
     $("#mainbody").load("pages/generator.html", function () {
-        let dictionary = {
+        let prompt_categories = {
             "prompt1": {
-                "key": "aaa",
-                "label": "This is an inline input field"
-            }
+                "label": "Art Content"
+            }, 
+            "prompt2": {
+                "label": "Art Type"
+            }, 
+            "prompt3": {
+                "label": "Fic Stats"
+            }, 
+            "prompt4": {
+                "label": "Personal Experience"
+            }, 
+            "prompt5": {
+                "label": "Fic Category"
+            }, 
+            "prompt6": {
+                "label": "Fic Tags"
+            }   
         };
-        for (let i = 0; i < 3; i++) {
+        for (let i = 1; i < 7; i++) {
             console.log('ssdfasfd');
+            let promptId = "prompt"+ i; 
             let html_row = `<div class="row">
-                <div class="col s12">
-                    ${dictionary["prompt1"]["label"]}
-                    <div class="input-field inline">
-                    <input type="range" class="bingoSlider" id="${dictionary["prompt1"]["key"]}" min="0" max="24" value="4" />
-                    <!-- <input id="email" type="email" class="validate"> -->
-                    <label for="email" data-error="wrong" data-success="right">label</label>
+                    <div class="col s12">
+                        ${prompt_categories[promptId]["label"]}
+                        <div class="input-field inline">
+                        <div class="switch">
+                            <label>
+                            Off
+                            <input type="checkbox" checked="checked" id="${promptId}"">
+                            <span class="lever"></span>
+                            On
+                            </label>
+                        </div>
+                        </div>
                     </div>
-                </div>
                 </div>
             `;
             const target = document.getElementById("bingogenerator");
@@ -149,7 +169,6 @@ function open_FAQ() {
 
     });
 }
-
 
 // ABOUT PAGES
 function open_About() {
