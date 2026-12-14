@@ -83,31 +83,67 @@ function open_Home() {
 }
 
 function open_Generator() {
-    // $('.tooltipped').tooltip();
     $("#mainbody").load("pages/generator.html", function () {
+        $('#background_bingo').formSelect();
         let prompt_categories = {
+            // art
             "prompt1": {
-                "label": "Art Content"
+                "label": "Art Content", 
+                "cat" : "art"
             }, 
             "prompt2": {
-                "label": "Art Type"
+                "label": "Art Type", 
+                "cat" : "art"
             }, 
             "prompt3": {
-                "label": "Fic Stats"
+                "label": "Fic Stats", 
+                "cat" : "art"
             }, 
             "prompt4": {
-                "label": "Personal Experience"
+                "label": "Personal Experience", 
+                "cat" : "art"
             }, 
             "prompt5": {
-                "label": "Fic Category"
+                "label": "Fic Category", 
+                "cat" : "art"
             }, 
             "prompt6": {
-                "label": "Fic Tags"
-            }   
+                "label": "Fic Tags", 
+                "cat" : "art"
+            }, 
+            "prompt7": {
+                "label": "Wildcard", 
+                "cat" : "art"
+            }, 
+            // comment 
+            "prompt8": {
+                "label": "Fic Stats", 
+                "cat" : "comment"
+            }, 
+            "prompt9": {
+                "label": "Personal Experience", 
+                "cat" : "comment"
+            }, 
+            "prompt10": {
+                "label": "Comment Content", 
+                "cat" : "comment"
+            }, 
+            "prompt11": {
+                "label": "Fic Category", 
+                "cat" : "comment"
+            }, 
+            "prompt12": {
+                "label": "Fic Tags", 
+                "cat" : "comment"
+            }, 
+            "prompt13": {
+                "label": "Wildcard", 
+                "cat" : "comment"
+            }
         };
-        for (let i = 1; i < 7; i++) {
-            console.log('ssdfasfd');
+        for (let i = 1; i < 14; i++) {
             let promptId = "prompt"+ i; 
+            console.log(promptId);
             let html_row = `<div class="row">
                     <div class="col s12">
                         ${prompt_categories[promptId]["label"]}
@@ -115,7 +151,7 @@ function open_Generator() {
                         <div class="switch">
                             <label>
                             Off
-                            <input type="checkbox" checked="checked" id="${promptId}"">
+                            <input type="checkbox" checked="checked" id="${promptId}">
                             <span class="lever"></span>
                             On
                             </label>
@@ -124,9 +160,16 @@ function open_Generator() {
                     </div>
                 </div>
             `;
-            const target = document.getElementById("bingogenerator");
-            target.insertAdjacentHTML("beforeend", html_row);
+            if (prompt_categories[promptId]["cat"] == "comment") {
+                const target = document.getElementById("bingogenerator_comment");
+                target.insertAdjacentHTML("beforeend", html_row);
+            } else {
+                const target = document.getElementById("bingogenerator_art");
+                target.insertAdjacentHTML("beforeend", html_row);
+            }
         }
+
+        
     });
 }
 

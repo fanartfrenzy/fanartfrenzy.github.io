@@ -16,30 +16,86 @@ const generated_prompts = new Set();
 
 var prompts;  // cant be const
 const prompt_categories = {
+            // art
             "prompt1": {
-                "amount":  0, 
-                "label": "Art Content"
+                "label": "Art Content", 
+                "lookup_label" : "art content",
+                "cat" : "art", 
+                "amount" : 0
             }, 
             "prompt2": {
-                "amount":  0, 
-                "label": "Art Type"
+                "label": "Art Type", 
+                "lookup_label" : "art type",
+                "cat" : "art",
+                "amount" : 0
             }, 
             "prompt3": {
-                "amount":  0, 
-                "label": "Fic Stats"
+                "label": "Fic Stats", 
+                "lookup_label" : "fic stats (art)",
+                "cat" : "art",
+                "amount" : 0
             }, 
             "prompt4": {
-                "amount":  0, 
-                "label": "Personal Experience"
+                "label": "Personal Experience", 
+                "lookup_label" : "personal experience (art)",
+                "cat" : "art",
+                "amount" : 0
             }, 
             "prompt5": {
-                "amount":  0, 
-                "label": "Fic Category"
+                "label": "Fic Category", 
+                "lookup_label" : "fic category (art)",
+                "cat" : "art",
+                "amount" : 0
             }, 
             "prompt6": {
-                "amount":  0, 
-                "label": "Fic Tags"
-            }   
+                "label": "Fic Tags", 
+                "lookup_label" : "fic tags (art)",
+                "cat" : "art",
+                "amount" : 0
+            }, 
+            "prompt7": {
+                "label": "Wildcard", 
+                "lookup_label" : "wildcard (art)",
+                "cat" : "art",
+                "amount" : 0
+            }, 
+            // comment 
+            "prompt8": {
+                "label": "Fic Stats", 
+                "lookup_label" : "fic stats (comment)",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
+            "prompt9": {
+                "label": "Personal Experience", 
+                "lookup_label" : "personal experience (comment)",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
+            "prompt10": {
+                "label": "Comment Content", 
+                "lookup_label" : "comment content",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
+            "prompt11": {
+                "label": "Fic Category", 
+                "lookup_label" : "fic category (comment)",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
+            "prompt12": {
+                "label": "Fic Tags", 
+                "lookup_label" : "fic tags (comment)",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
+            "prompt13": {
+                "label": "Wildcard", 
+                "lookup_label" : "wildcard (comment)",
+                "cat" : "comment",
+                "amount" : 0
+            }, 
         };
 
 function generatePrompts(keys) {
@@ -51,7 +107,7 @@ function generatePrompts(keys) {
             prompt_key = keys[category_index_key]; 
         }
 
-        let category = (prompt_categories[prompt_key]["label"]); 
+        let category = (prompt_categories[prompt_key]["lookup_label"]); 
         prompt_categories[prompt_key]["amount"]--;
         
         let p; 
@@ -67,7 +123,6 @@ function generatePrompts(keys) {
 }
 
 function getPrompt() {
-    
     let random_prompt_index = Math.floor(Math.random() * (generated_prompts.size -1)); 
     console.log(random_prompt_index); 
     
@@ -125,10 +180,16 @@ function squareCountCorrect() {
 
 function getCategories() {
     
-    let checkedIds = Array.from(
-        document.querySelectorAll("#bingogenerator input[type='checkbox']:checked")
+    let artIds = Array.from(
+        document.querySelectorAll("#bingogenerator_art input[type='checkbox']:checked")
     ).map(checkbox => checkbox.id);
+    let commentIds = Array.from(
+        document.querySelectorAll("#bingogenerator_comment input[type='checkbox']:checked")
+    ).map(checkbox => checkbox.id);
+    
+    let checkedIds = commentIds.concat(artIds);
 
+    console.log(checkedIds); 
     let categories = checkedIds
         .map(id => prompt_categories[id]?.label)
         .filter(label => label !== undefined);
@@ -159,11 +220,12 @@ function getDistribution(cs) {
             prompt_categories[cs[j]]["amount"] = a;
         }
     }
+    console.log(prompt_categories);
     console.log("distributed"); 
 }
 
 async function loadCsvColumns() {
-    const response = await fetch("scripts/prompts2027.csv");
+    const response = await fetch("scripts/prompts2027improved.csv");
     if (!response.ok) throw new Error(`Could not load CSV: ${response.status}`);
 
     const lines = (await response.text()).trim().split(/\r?\n/);
@@ -172,9 +234,15 @@ async function loadCsvColumns() {
 
     for (const line of lines.slice(1)) {
         const values = line.split(",");
-        headers.forEach((header, i) => columns[header].push(values[i] ?? ""));
+        headers.forEach((header, i) => {
+            const value = values[i] ?? "";
+            if (value.trim() !== "") {
+                columns[header].push(value);
+            }
+        });
     }
     prompts = columns;
+    console.log(prompts);
 }
 
 function fillBingo() {
@@ -191,7 +259,8 @@ function fillBingo() {
     const ctx = canvas.getContext("2d");
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    img.src = "scripts/bimg/blank_bingo.png";
+    img.src = $('#background_bingo').val();
+    // img.src = "scripts/bimg/blank_bingo.png";
     ctx.font = "9px Permanent Marker";
     ctx.textAlign = "center";
     img.onload = function () {
