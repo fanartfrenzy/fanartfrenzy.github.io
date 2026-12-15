@@ -4,14 +4,21 @@ const MARGIN = 50;
 const GRID_COLS = 5;
 const GRID_ROWS = 5;
 const GRID_LINE_WIDTH = 5;
+const PIXEL_SCALE = 2; 
 
 // Calculate grid dimensions
+// const available_space = IMAGE_SIZE - MARGIN * 2; // 400px
+// const cell_size_px =
+//     (available_space - GRID_LINE_WIDTH * (GRID_COLS + 1)) / GRID_COLS;
+// const grid_start_x = MARGIN;
+// const grid_start_y = MARGIN;
+const img = new Image();
+
 const available_space = IMAGE_SIZE - MARGIN * 2; // 400px
 const cell_size_px =
     (available_space - GRID_LINE_WIDTH * (GRID_COLS + 1)) / GRID_COLS;
 const grid_start_x = MARGIN;
 const grid_start_y = MARGIN;
-const img = new Image();
 const generated_prompts = new Set(); 
 
 var prompts;  // cant be const
@@ -115,17 +122,17 @@ function generatePrompts(keys) {
             let category_options = prompts[category]; 
             let random_index = Math.floor(Math.random() * category_options.length); 
             p = category_options[random_index];
-            console.log(p); 
+            // console.log(p); 
         }
         generated_prompts.add(p); 
     }
-    console.log(generated_prompts); 
+    // console.log(generated_prompts); 
 
 }
 
 function getPrompt() {
     let random_prompt_index = Math.floor(Math.random() * (generated_prompts.size -1)); 
-    console.log(random_prompt_index); 
+    // console.log(random_prompt_index); 
     
     let new_prompt = Array.from(generated_prompts)[random_prompt_index]; 
     generated_prompts.delete(new_prompt); 
@@ -149,22 +156,47 @@ function getPrompt() {
     // return p;
 }
 
-function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(" ");
+// function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+//     const words = text.split(" ");
+//     let line = "";
+//     for (let i = 0; i < words.length; i++) {
+//         const testLine = line + words[i] + " ";
+//         const metrics = ctx.measureText(testLine);
+//         const testWidth = metrics.width;
+//         if (testWidth > maxWidth && i > 0) {
+//             ctx.fillText(line, x, y);
+//             line = words[i] + " ";
+//             y += lineHeight;
+//         } else {
+//             line = testLine;
+//         }
+//     }
+//     ctx.fillText(line, x, y);
+// }
+
+function wrapText(ctx, text, centerX, centerY, maxWidth, lineHeight) {
+    const words = text.trim().split(/\s+/);
+    const lines = [];
     let line = "";
-    for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + " ";
-        const metrics = ctx.measureText(testLine);
-        const testWidth = metrics.width;
-        if (testWidth > maxWidth && i > 0) {
-            ctx.fillText(line, x, y);
-            line = words[i] + " ";
-            y += lineHeight;
+
+    for (const word of words) {
+        const testLine = line ? `${line} ${word}` : word;
+
+        if (line && ctx.measureText(testLine).width > maxWidth) {
+            lines.push(line);
+            line = word;
         } else {
             line = testLine;
         }
     }
-    ctx.fillText(line, x, y);
+
+    if (line) lines.push(line);
+
+    const firstY = centerY - ((lines.length - 1) * lineHeight) / 2;
+
+    lines.forEach((line, i) => {
+        ctx.fillText(line, centerX, firstY + i * lineHeight);
+    });
 }
 
 function squareCountCorrect() {
@@ -190,7 +222,7 @@ function getCategories() {
     
     let checkedIds = commentIds.concat(artIds);
 
-    console.log(checkedIds); 
+    // console.log(checkedIds); 
     let categories = checkedIds
         .map(id => prompt_categories[id]?.label)
         .filter(label => label !== undefined);
@@ -214,15 +246,15 @@ function getDistribution(cs) {
                 amod = 0; 
             }
             prompt_categories[cs[p]]["amount"] = a + amod;
-            console.log(prompt_categories[cs[p]]["amount"]);
+            // console.log(prompt_categories[cs[p]]["amount"]);
         }            
     } else {
         for (let j = 0; j < category_amount; j++) {
             prompt_categories[cs[j]]["amount"] = a;
         }
     }
-    console.log(prompt_categories);
-    console.log("distributed"); 
+    // console.log(prompt_categories);
+    // console.log("distributed"); 
 }
 
 async function loadCsvColumns() {
@@ -243,60 +275,132 @@ async function loadCsvColumns() {
         });
     }
     prompts = columns;
-    console.log(prompts);
+    // console.log(prompts);
 }
 
-function fillBingo() {
+async function fillBingo() {
     // Check if sliders are correct
     //   if (squareCountCorrect() == false) {
     //     window.alert("You must have a total of 24 squares!");
     //     return; 
     //   } 
+    const canvas = document
+        .getElementsByClassName("myCanvas")
+        .namedItem("myCanvas");
+
+    if (!canvas) {
+        console.error("Canvas not found.");
+        return;
+    }
 
     let [keys, categories] = getCategories(); 
     getDistribution(keys);
     // set up canvas
-    const canvas = document.getElementsByClassName("myCanvas").namedItem('myCanvas');
+    // const canvas = document.getElementsByClassName("myCanvas").namedItem('myCanvas');
+    
+    canvas.style.width = `${IMAGE_SIZE}px`;
+    canvas.style.height = `${IMAGE_SIZE}px`;
+    canvas.width = IMAGE_SIZE * PIXEL_SCALE;
+    canvas.height = IMAGE_SIZE * PIXEL_SCALE;
     const ctx = canvas.getContext("2d");
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    img.src = $('#background_bingo').val();
-    // img.src = "scripts/bimg/blank_bingo.png";
-    ctx.font = "9px Permanent Marker";
+    ctx.setTransform(PIXEL_SCALE, 0, 0, PIXEL_SCALE, 0, 0);
+    ctx.clearRect(0, 0, IMAGE_SIZE, IMAGE_SIZE);
+
+    ctx.font = "10px Permanent Marker";
     ctx.textAlign = "center";
-    img.onload = function () {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.textBaseline = "middle";
+    // ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // img.src = $('#background_bingo').val();
+    // // img.src = "scripts/bimg/blank_bingo.png";
+    // ctx.font = "9px Permanent Marker";
+    // ctx.textAlign = "center";
 
-        loadCsvColumns()
-            .then(prompts => {
-                generatePrompts(keys); 
-                // Fill text
-                for (let row = 0; row < GRID_ROWS; row++) {
-                    for (let col = 0; col < GRID_COLS; col++) {
-                        // Calculate top left
-                        let cell_left =
-                            grid_start_x +
-                            col * (cell_size_px + GRID_LINE_WIDTH) +
-                            GRID_LINE_WIDTH +
-                            39;
-                        let cell_top =
-                            grid_start_y +
-                            row * (cell_size_px + GRID_LINE_WIDTH) +
-                            GRID_LINE_WIDTH +
-                            10;
+    // img.onload = function () {
+    //     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                        // Middle square empty
-                        if (row == 2 && col == 2) {
-                            continue;
-                        }
+    //     loadCsvColumns()
+    //         .then(prompts => {
+    //             generatePrompts(keys); 
+    //             // Fill text
+    //             for (let row = 0; row < GRID_ROWS; row++) {
+    //                 for (let col = 0; col < GRID_COLS; col++) {
+    //                     // Calculate top left
+    //                     let cell_left =
+    //                         grid_start_x +
+    //                         col * (cell_size_px + GRID_LINE_WIDTH) +
+    //                         GRID_LINE_WIDTH ;
+    //                     let cell_top =
+    //                         grid_start_y +
+    //                         row * (cell_size_px + GRID_LINE_WIDTH) +
+    //                         GRID_LINE_WIDTH +4;
+
+    //                     // Middle square empty
+    //                     if (row == 2 && col == 2) {
+    //                         continue;
+    //                     }
 
 
-                        let text = getPrompt();
-                        wrapText(ctx, text, cell_left, cell_top, cell_size_px, 10);
-                    }
-                }
-            })
-            .catch(console.error);
-    };
-    category_index_key = 0; 
+    //                     let text = getPrompt();
+    //                     const centerX = cell_left + cell_size_px / 2;
+    //                     const centerY = cell_top + cell_size_px / 2;
+    //                     const padding = 2;
+
+    //                     wrapText(ctx, text, centerX, centerY, cell_size_px - padding * 2, 12);
+    //                     // wrapText(ctx, text, cell_left, cell_top, cell_size_px, 10);
+    //                 }
+    //             }
+    //         })
+    //         .catch(console.error);
+    // };
+    // category_index_key = 0; 
+
+    try {
+        const [keys] = getCategories();
+        getDistribution(keys);
+
+        const prompts = await loadCsvColumns();
+        generatePrompts(keys);
+
+        await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = $("#background_bingo").val();
+        });
+
+        // Draw the background in logical/display-size coordinates.
+        ctx.drawImage(img, 0, 0, IMAGE_SIZE, IMAGE_SIZE);
+
+        for (let row = 0; row < GRID_ROWS; row++) {
+            for (let col = 0; col < GRID_COLS; col++) {
+                // Leave the center square empty.
+                if (row === 2 && col === 2) continue;
+
+                const cellLeft =
+                    grid_start_x +
+                    col * (cell_size_px + GRID_LINE_WIDTH) +
+                    GRID_LINE_WIDTH;
+
+                const cellTop =
+                    grid_start_y +
+                    row * (cell_size_px + GRID_LINE_WIDTH) +
+                    GRID_LINE_WIDTH;
+
+                const centerX = cellLeft + cell_size_px / 2;
+                const centerY = cellTop + cell_size_px / 2;
+                const padding = 2;
+
+                wrapText(
+                    ctx,
+                    getPrompt(),
+                    centerX,
+                    centerY,
+                    cell_size_px - padding * 2,
+                    10
+                );
+            }
+        }
+    } catch (error) {
+        console.error(error);
+    }
 }
