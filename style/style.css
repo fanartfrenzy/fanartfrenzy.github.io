@@ -1,5 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap");
+@font-face {
+  font-family: bitcheese; /* set name */
+  src: url(Bitcheese.ttf); /* url of the font */
+}
 :root {
   --main-color: black;
   --secondary-color: rgb(109, 14, 109);
@@ -47,6 +51,7 @@ p a {
   font-size: 1.1em;
   text-decoration: underline;
   color: var(--darklightpurple);
+  cursor: pointer;
 }
 
 h2 {
@@ -297,4 +302,31 @@ h5 {
 }
 .bingoSlider::-moz-range-thumb #bingogenerator .bingoSlider::-webkit-slider-thumb {
   background-color: var(--purple);
+}
+
+.commentheader {
+  color: white;
+  background-color: var(--light-purple);
+  font-family: bitcheese;
+  padding: 12px;
+}
+
+.artheader {
+  color: white;
+  background-color: var(--pink);
+  font-family: bitcheese;
+  padding: 12px;
+}
+
+.bingoheader {
+  font-size: 7em;
+  font-family: bitcheese;
+  padding: 12px;
+}
+
+.bingosub {
+  font-size: 3em;
+  font-family: bitcheese;
+  color: var(--pink);
+  text-shadow: var(--light-purple);
 }/*# sourceMappingURL=style.css.map */

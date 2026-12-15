@@ -1,42 +1,60 @@
-<h2>Prompt Generator V1.0</h2>
+<h2 class="bingoheader">Bingo Generator</h2>
+<h2 class="bingosub">2027</h2>
 
-<div class="center-align center">
+<div class="container center-align center ">
+  <div class="row">
 
-  <p>Intro text!</p>
 
-  <div class="input-field col s12">
-    <select id="background_bingo">
-      <option value="" disabled selected>Select a background</option>
-      <option value="scripts\bimg\border-blueorange.png">blue & orange blobs</option>
-      <option value="scripts\bimg\border-lightpinkblue.png">light pink & blue blobs</option>
-      <option value="scripts\bimg\border-pinkblue.png">pink & blue blobs</option>
-      <option value="scripts\bimg\border-pinkblueyellow.png">pink & blue & yellow blobs</option>
-      <option value="scripts\bimg\border-purplegreen.png">purple & green blobs</option>
-      <option value="scripts\bimg\pattern-dots.png">pattern + dots</option>
-      <option value="scripts\bimg\pattern.png">pattern - dots</option>
-      <option value="scripts\bimg\shapes-blueyellow.png">blue & yellow shapes</option>
-      <option value="scripts\bimg\shapes-greenpurple.png">green & purple shapes</option>
-      <option value="scripts\bimg\shapes-orangeblue.png">orange & blue shapes</option>
-      <option value="scripts\bimg\shapes-pinkblue.png">pink & blue shapes</option>
-    </select>
-    <label>Select background card</label>
+    <p>Welcome to the bingo generator! Let's get you started.</p>
+
+    <p>First, select a background for your bingo. You can find all designs <a href="">here</a>. </p>
   </div>
+  <div class="row center-align center">
+    <div class="col s3"></div>
+    <div class="input-field col s6">
+      <select id="background_bingo">
+        <!-- <option value="" disabled selected>Select a background</option> -->
+        <option value="scripts\bimg\border-blueorange.png">blue & orange blobs</option>
+        <option value="scripts\bimg\border-lightpinkblue.png">light pink & blue blobs</option>
+        <option value="scripts\bimg\border-pinkblue.png">pink & blue blobs</option>
+        <option value="scripts\bimg\border-pinkblueyellow.png">pink & blue & yellow blobs</option>
+        <option value="scripts\bimg\border-purplegreen.png">purple & green blobs</option>
+        <!-- <option value="scripts\bimg\pattern-dots.png">pattern + dots</option>
+        <option value="scripts\bimg\pattern.png">pattern - dots</option>
+        <option value="scripts\bimg\shapes-blueyellow.png">blue & yellow shapes</option>
+        <option value="scripts\bimg\shapes-greenpurple.png">green & purple shapes</option>
+        <option value="scripts\bimg\shapes-orangeblue.png">orange & blue shapes</option>
+        <option value="scripts\bimg\shapes-pinkblue.png">pink & blue shapes</option> -->
+      </select>
+      <label>Select background card</label>
+    </div>
+    <div class="col s3"></div>
+  </div>
+  <div class="row"><p>Now, enable the categories of prompts you are interested in. You get 24 prompts in total, evenly distributed over the categories you've selected.</p>
+  <p>Want to know more about a category? Hover over it to get information!</p></div>
 </div>
 
+
+
 <div class="center-align center">
-  <h3> ART </h3>
-  <div  id="bingogenerator_art" class="container" onload="fillCategories()">
-    
+  <h3 class="artheader"> ART </h3>
+  <div id="bingogenerator_art" class="row" onload="fillCategories()">
+
   </div>
-  <h3> COMMENT </h3>
-  <div  id="bingogenerator_comment" class="container" onload="fillCategories()">
-    
+  <h3 class="commentheader"> COMMENT </h3>
+  <div id="bingogenerator_comment" class="row" onload="fillCategories()">
+
   </div>
   <!-- <a class="btn btn-reward center center-align align-center" id="promptDistr" onclick="loadCsvColumns()">Customize distribution</a> -->
   <a class="btn btn-reward center center-align align-center" id="promptGen" onclick="fillBingo()">Give me
-      a bingo</a>
+    a bingo</a>
 </div>
 
 <div class="row center">
   <canvas id="myCanvas" class="myCanvas" width="500" height="500"></canvas>
+</div>
+
+<div class="container center-align center ">
+
+<p><a id="downloadbingo" onclick="downloadBingo()">Download my bingo...</a></p>
 </div>

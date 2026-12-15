@@ -115,6 +115,7 @@ function generatePrompts(keys) {
             let category_options = prompts[category]; 
             let random_index = Math.floor(Math.random() * category_options.length); 
             p = category_options[random_index];
+            console.log(p); 
         }
         generated_prompts.add(p); 
     }
@@ -225,15 +226,15 @@ function getDistribution(cs) {
 }
 
 async function loadCsvColumns() {
-    const response = await fetch("scripts/prompts2027improved.csv");
+    const response = await fetch("scripts/prompts2027forcsv.csv");
     if (!response.ok) throw new Error(`Could not load CSV: ${response.status}`);
 
     const lines = (await response.text()).trim().split(/\r?\n/);
-    const headers = lines[0].split(",");
+    const headers = lines[0].split(";");
     const columns = Object.fromEntries(headers.map(header => [header, []]));
 
     for (const line of lines.slice(1)) {
-        const values = line.split(",");
+        const values = line.split(";");
         headers.forEach((header, i) => {
             const value = values[i] ?? "";
             if (value.trim() !== "") {

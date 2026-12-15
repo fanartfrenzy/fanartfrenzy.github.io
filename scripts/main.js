@@ -89,76 +89,89 @@ function open_Generator() {
             // art
             "prompt1": {
                 "label": "Art Content", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt2": {
                 "label": "Art Type", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt3": {
                 "label": "Fic Stats", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt4": {
                 "label": "Personal Experience", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt5": {
                 "label": "Fic Category", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt6": {
                 "label": "Fic Tags", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             "prompt7": {
                 "label": "Wildcard", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "art"
             }, 
             // comment 
             "prompt8": {
                 "label": "Fic Stats", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }, 
             "prompt9": {
                 "label": "Personal Experience", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }, 
             "prompt10": {
                 "label": "Comment Content", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }, 
             "prompt11": {
                 "label": "Fic Category", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }, 
             "prompt12": {
                 "label": "Fic Tags", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }, 
             "prompt13": {
                 "label": "Wildcard", 
+                "info" : "I am a tooltip that explains everything you need to know",
                 "cat" : "comment"
             }
         };
         for (let i = 1; i < 14; i++) {
             let promptId = "prompt"+ i; 
             console.log(promptId);
-            let html_row = `<div class="row">
-                    <div class="col s12">
-                        ${prompt_categories[promptId]["label"]}
+            let html_row = `
+                    <div class="col s4">
+                        <span class="tooltipped" data-position="top" data-tooltip="${prompt_categories[promptId]["info"]}">${prompt_categories[promptId]["label"]}</span>
                         <div class="input-field inline">
                         <div class="switch">
                             <label>
                             Off
-                            <input type="checkbox" checked="checked" id="${promptId}">
+                            <input type="checkbox"  id="${promptId}">
                             <span class="lever"></span>
                             On
                             </label>
                         </div>
                         </div>
                     </div>
-                </div>
+               
             `;
             if (prompt_categories[promptId]["cat"] == "comment") {
                 const target = document.getElementById("bingogenerator_comment");
@@ -170,6 +183,7 @@ function open_Generator() {
         }
 
         
+        $('.tooltipped').tooltip();
     });
 }
 
