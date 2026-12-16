@@ -89,68 +89,68 @@ function open_Generator() {
             // art
             "prompt1": {
                 "label": "Art Content", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type gives you something to include in your art, such as colors, characters, or parts of the fic to focus on.  &lt;br />  Choose this prompt type if you need a little inspiration or an extra challenge when planning your art. &lt;br /> &lt;br /> Examples: Create art for any fic using only two colors; Create art focused on the final scene in any fic",
                 "cat" : "art"
             }, 
             "prompt2": {
                 "label": "Art Type", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "Choose this prompt category if you're interested in trying out new materials, mediums, or techniques!  &lt;br />  Art type prompts will encourage you to expand your horizons and diversify the art you make throughout the event. &lt;br />  (Check out our art type spotlights for tutorials, guides, resources, and ways to make these different kinds of art on a budget or with materials you already have at home!) &lt;br />  &lt;br /> Examples: Create a playlist for any fic; Create art using colored pencils for any fic; Create a mini zine for any fic",
                 "cat" : "art"
             }, 
             "prompt3": {
                 "label": "Fic Stats", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type will guide you to a fic using its statistics: hits, comments, bookmarks, kudos, etc. &lt;br /> This is the ideal prompt type if you're looking for hidden gems or want to give some love to overlooked writers in your fandom. &lt;br /> &lt;br /> Examples: Leave a comment on a fic with fewer than 500 hits; Leave a comment on a fic with no comments",
                 "cat" : "art"
             }, 
             "prompt4": {
                 "label": "Personal Experience", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type will help you find fics based on your experience as a fic reader.  &lt;br />  This category is a good choice if you want to focus on tropes and genres you love, revisit old favorites, or expand your fic-reading horizons a little! &lt;br />  &lt;br /> Examples: Create art for a fic you've recommended to others; Create art for a fic with a song you like as a title",
                 "cat" : "art"
             }, 
             "prompt5": {
                 "label": "Fic Category", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "These prompts will guide you to a fic based on characteristics unrelated to statistics, such as completion status, style, or format. &lt;br />  Choose this prompt type if you'd like to explore a variety of fic types and styles during the event. &lt;br />  &lt;br /> Examples: Create art for a WIP; Create art for a drabble",
                 "cat" : "art"
             }, 
             "prompt6": {
                 "label": "Fic Tags", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This category of prompts will direct you to fics based on the tags and tropes they contain. &lt;br />  Choose this type to explore classic tags, tropes, and genres while finding fics to make art for. &lt;br />  &lt;br /> Examples: Create art for a fix-it fic; Create art for a fic set in a coffee shop AU",
                 "cat" : "art"
             }, 
             "prompt7": {
                 "label": "Wildcard", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "Want something kinda weird and unexpected on your card? &lt;br />  Pick this category to add iconic tags, uncommon tropes, harder-to-find fics, and more to your bingo card. &lt;br />  &lt;br /> Examples: Create art for a fic that features ghosts; Create art for a fic that uses a 'no beta we die like x' tag",
                 "cat" : "art"
             }, 
             // comment 
             "prompt8": {
                 "label": "Fic Stats", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type will guide you to a fic using its statistics: hits, comments, bookmarks, kudos, etc. &lt;br /> This is the ideal prompt type if you're looking for hidden gems or want to give some love to overlooked writers in your fandom. &lt;br /> &lt;br /> Examples: Make art for a fic with fewer than 100 kudos; Make art for a fic with no bookmarks",
                 "cat" : "comment"
             }, 
             "prompt9": {
                 "label": "Personal Experience", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type will help you find fics based on your experience as a fic reader.  &lt;br /> This category is a good choice if you want to focus on tropes and genres you love, revisit old favorites, or expand your fic-reading horizons a little!  &lt;br />  &lt;br /> Examples: Leave a comment on a fic you've recommended to others; Leave a comment on a fic with a song you like as a title",
                 "cat" : "comment"
             }, 
             "prompt10": {
                 "label": "Comment Content", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This prompt type gives you something to include in your comment, an aspect of the fic to focus on, or a new comment format to try.  &lt;br />  The ideal prompt type if you struggle to come up with something to say in a comment, even when you really liked the fic, or if you're tired of leaving the same sort of comment on every fic.  &lt;br />  &lt;br /> Examples: Leave a comment that includes your favorite quote from the fic; Leave a live-reaction comment on any fic",
                 "cat" : "comment"
             }, 
             "prompt11": {
                 "label": "Fic Category", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "These prompts will guide you to a fic based on characteristics unrelated to statistics, such as completion status, style, or format. &lt;br />  Choose this prompt type if you'd like to explore a variety of fic types and styles during the event. &lt;br />  &lt;br /> Examples: Leave a comment on a WIP; Leave a comment on a drabble",
                 "cat" : "comment"
             }, 
             "prompt12": {
                 "label": "Fic Tags", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "This category of prompts will direct you to fics based on the tags and tropes they contain.  &lt;br /> Choose this type to explore classic tags, tropes, and genres while finding fics to leave comments on. &lt;br />  &lt;br /> Examples: Leave a comment on a fix-it fic; Leave a comment on a fic set in a coffee shop AU",
                 "cat" : "comment"
             }, 
             "prompt13": {
                 "label": "Wildcard", 
-                "info" : "I am a tooltip that explains everything you need to know",
+                "info" : "Want something kinda weird and unexpected on your card?  &lt;br /> Pick this category to add iconic tags, uncommon tropes, harder-to-find fics, and more to your bingo card. &lt;br />  &lt;br /> Examples: Leave a comment on a fic that features ghosts; Leave a comment on a fic that uses a 'no beta we die like x' tag",
                 "cat" : "comment"
             }
         };
