@@ -332,8 +332,12 @@ h5 {
 }/*# sourceMappingURL=style.css.map */
 
 @media screen and (-webkit-min-device-pixel-ratio:0) and (max-aspect-ratio: 1/1) {
-  input {
+  input.select-dropdown {
     box-sizing: border-box;
+  }
+
+  .dropdown-content li {
+    padding: 0;
   }
 }
     
