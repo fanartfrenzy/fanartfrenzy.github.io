@@ -330,3 +330,11 @@ h5 {
   color: var(--pink);
   text-shadow: var(--light-purple);
 }/*# sourceMappingURL=style.css.map */
+
+@media screen and (-webkit-min-device-pixel-ratio:0) and (max-aspect-ratio: 1/1) {
+  .dropdown-content li {
+    min-height: 50px;
+    line-height: 2rem;
+  }
+}
+    
