@@ -334,15 +334,6 @@ h5 {
 @media screen and (-webkit-min-device-pixel-ratio:0) and (max-aspect-ratio: 1/1) {
   .input {
     box-sizing: border-box;
-    outline: none;
-    height: 3rem;
-    line-height: 3rem;
-    width: 100%;
-    font-size: 16px;
-    margin: 0 0 8px 0;
-    padding: 0;
-    display: block;
-    z-index: 1;
   }
 }
     
