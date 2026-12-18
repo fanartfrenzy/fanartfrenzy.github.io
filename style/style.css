@@ -336,7 +336,8 @@ h5 {
     box-sizing: border-box;
   }
 
-  .dropdown-content {
+  .dropdown-content li {
+    padding: 0;
     position: fixed;
   }
 }
