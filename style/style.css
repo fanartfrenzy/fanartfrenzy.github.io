@@ -331,3 +331,8 @@ h5 {
   text-shadow: var(--light-purple);
 }/*# sourceMappingURL=style.css.map */
     
+@media screen and (-webkit-min-device-pixel-ratio:0) and (min-aspect-ratio: 1/1) {
+  .input {
+    box-sizing: border-box;
+  }
+}
