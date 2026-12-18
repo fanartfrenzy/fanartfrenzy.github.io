@@ -333,7 +333,7 @@ h5 {
 
 @media screen and (-webkit-min-device-pixel-ratio:0) and (max-aspect-ratio: 1/1) {
   .dropdown-content {
-    position: relative;
+    height: 2rem;
   }
 }
     
