@@ -332,9 +332,8 @@ h5 {
 }/*# sourceMappingURL=style.css.map */
 
 @media screen and (-webkit-min-device-pixel-ratio:0) and (max-aspect-ratio: 1/1) {
-  .dropdown-content li {
-    min-height: 50px;
-    line-height: 2rem;
+  .dropdown-cotent {
+    position: relative;
   }
 }
     
